@@ -22,6 +22,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse
 from mcp.server.fastmcp import FastMCP
 from mcp.server.transport_security import TransportSecuritySettings
+from mcp.types import ToolAnnotations
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "skills", "latin-morphology", "scripts"))
 from latin_morph import __version__  # noqa: E402
@@ -64,7 +65,15 @@ mcp = FastMCP(
 )
 
 
-@mcp.tool()
+def _read_only(title: str) -> dict:
+    """Tool metadata: every tool only queries the bundled lexicon, with no side effects.
+    The title goes in both places the MCP spec allows, since clients read either one."""
+    return {"title": title,
+            "annotations": ToolAnnotations(title=title, readOnlyHint=True, destructiveHint=False,
+                                           idempotentHint=True, openWorldHint=False)}
+
+
+@mcp.tool(**_read_only("Look up a Latin word"))
 def latin_lookup(word: str, full: bool = False, all_lemmas: bool = False,
                  sections: list[str] | None = None, orthography: str = "iv") -> str:
     """Analyse a Latin word (lemma or inflected form, e.g. 'amo', 'amavisset',
@@ -82,7 +91,7 @@ def latin_lookup(word: str, full: bool = False, all_lemmas: bool = False,
     return render(json.loads(cached_lookup(q, full, all_lemmas, o, tuple(sections or ()))))
 
 
-@mcp.tool()
+@mcp.tool(**_read_only("Analyze a Latin form"))
 def latin_analyze(word: str) -> str:
     """Morphological analysis only (form -> lemma + case/number/tense/mood/voice),
     as a compact Markdown table. Accepts periphrastic forms like 'laudati essent'."""
@@ -93,7 +102,7 @@ def latin_analyze(word: str) -> str:
     return render_analyses(res) or f"Unknown form '{word}'."
 
 
-@mcp.tool()
+@mcp.tool(**_read_only("Show a Latin paradigm"))
 def latin_paradigm(lemma: str, full: bool = False) -> str:
     """Full paradigm for a dictionary headword (homonyms: 'volo', 'volo2')."""
     ps = _paradigm(_clean(lemma), full=full)
