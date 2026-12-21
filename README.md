@@ -4,35 +4,41 @@ Latin conjugation and declension tables for **~82,000 lemmata** — type a word,
 form in tables (like cactus2000), with vowel quantities, principal parts and parsing of
 inflected forms.
 
-## Install
+## What to ask
 
-- **Claude (web, desktop, mobile, Cowork):** add *Lingua Latina* from the Claude directory.
-- **Claude Code:** `/plugin install lingua-latina --marketplace marcelofprado/lingua-latina`
-- **Any MCP client:** add the remote server `https://latin.diodorus.com.br/mcp`
-  (streamable HTTP, no authentication).
+Once the plugin is on, just ask in your own words:
 
-Then ask: *"conjugate fero"*, *"decline ācer"*, *"what form is amāvisset?"*,
-*"principal parts of patior"*.
+- *"Conjugate fero"* — the full conjugation, with principal parts
+- *"Decline ācer"* — every case, with comparative and superlative
+- *"What form is amāvisset?"* — the lemma, tense, mood, voice, person and number
+- *"Principal parts of patior"*
+
+Macrons, j/v and capitals are optional, and any inflected form works, not only the
+dictionary form.
 
 ## How it works
 
-This branch (`main`) is the plugin: a skill (`skills/latin-morphology/SKILL.md`) plus a
-reference to the remote MCP server (`.mcp.json`). The engine — a Python re-implementation of
-the Collatinus inflection model, with periphrastic tenses, deponents, irregular and
-defective verbs, reverse analysis and natural vowel quantities — runs on that server.
+The plugin is a skill that tells Claude when and how to look a word up, plus a connection to
+the Lingua Latina server at latin.diodorus.com.br. The engine that runs there is a
+re-implementation of the Collatinus inflection model, with periphrastic tenses, deponents,
+irregular and defective verbs, reverse analysis and natural vowel quantities. No account is
+needed.
 
-The engine, the server (REST API, MCP, web UI), deployment files, tests and an **offline
-skill** that runs the engine locally live on the
-[`server` branch](https://github.com/marcelofprado/lingua-latina/tree/server).
+The source code of the engine and the server, with the technical documentation, is on the
+[server branch](https://github.com/marcelofprado/lingua-latina/tree/server).
 
-| Server endpoint | |
-|---|---|
-| `POST /mcp` | MCP tools `latin_lookup`, `latin_analyze`, `latin_paradigm` |
-| `GET /v1/lookup?q=amavisset&format=md` | analysis + paradigm (JSON or Markdown) |
-| `GET /` | web UI |
+## Privacy
+
+Only the word being looked up and the table options are sent to the server. See the
+[privacy policy](https://github.com/marcelofprado/lingua-latina/blob/main/PRIVACY.md).
+
+## Help
+
+If a form looks wrong, or the server does not answer, open an
+[issue](https://github.com/marcelofprado/lingua-latina/issues) with the word you asked for.
 
 ## Credits & licence
 
 Lexicon, models and irregular forms: **Collatinus** © Yves Ouvrard & Philippe Verkerk
-(<https://github.com/biblissima/collatinus>), GPL-3.0. Engine and plugin: GPL-3.0
+([source](https://github.com/biblissima/collatinus)), GPL-3.0. Engine and plugin: GPL-3.0
 (see `LICENSE`). Not affiliated with cactus2000.

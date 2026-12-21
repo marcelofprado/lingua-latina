@@ -1,7 +1,7 @@
 {
   "name": "lingua-latina",
   "displayName": "Lingua Latina — Latin paradigms",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Latin conjugation and declension tables with vowel quantities, principal parts and parsing of inflected forms (cactus2000-style), for ~82,000 lemmata from the Collatinus lexicon. Connects to the Lingua Latina MCP server.",
   "author": {
     "name": "Marcelo Prado",
@@ -9,6 +9,7 @@
   },
   "homepage": "https://github.com/marcelofprado/lingua-latina",
   "repository": "https://github.com/marcelofprado/lingua-latina",
+  "privacyPolicyUrl": "https://github.com/marcelofprado/lingua-latina/blob/main/PRIVACY.md",
   "license": "GPL-3.0-or-later",
   "keywords": [
     "latin",
